@@ -4,12 +4,6 @@
   "name": "Olive Cream Theme",
   "description": "A warm minimalist Chrome theme inspired by olive leaves, cream paper, and cozy natural vintage aesthetics. Calm, elegant, and relaxing for everyday browsing.",
   "theme": {
-    "images": {
-      "theme_frame": "",
-      "theme_toolbar": "",
-      "theme_tab_background": "",
-      "theme_ntp_background": ""
-    },
     "colors": {
       "frame": [199, 211, 192],
       "frame_inactive": [213, 221, 207],

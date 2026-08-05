@@ -52,9 +52,11 @@ def text_h(d, s, f):
     return b[3] - b[1]
 
 def draw_center(d, cx, cy, s, f, fill):
-    w = text_w(d, s, f)
-    h = text_h(d, s, f)
-    d.text((cx - w / 2, cy - h / 2), s, font=f, fill=fill)
+    b = d.textbbox((0, 0), s, font=f)
+    w = b[2] - b[0]
+    h = b[3] - b[1]
+    # align the text's bounding-box center with (cx, cy) for true vertical+horizontal centering
+    d.text((cx - w / 2 - b[0], cy - h / 2 - b[1]), s, font=f, fill=fill)
 
 def draw_left(d, x, cy, s, f, fill):
     h = text_h(d, s, f)
@@ -62,17 +64,24 @@ def draw_left(d, x, cy, s, f, fill):
 
 # ---------- Olive leaf decoration ----------
 def draw_leaf(d, cx, cy, size, color, angle=20, fill_ratio=1.0):
-    """Draw a simple olive leaf (ellipse-ish) with a center vein."""
-    import math
-    w = size * 0.42 * fill_ratio
-    h = size * 0.95
-    leaf = Image.new("RGBA", (int(w * 2 + 4), int(h * 2 + 4)), (0, 0, 0, 0))
+    """Draw a smooth anti-aliased olive leaf (ellipse-ish) with a center vein.
+    Renders at 4x scale then downsamples to avoid jagged edges."""
+    scale = 4
+    w = size * 0.42 * fill_ratio * scale
+    h = size * 0.95 * scale
+    leaf = Image.new("RGBA", (int(w * 2 + 16), int(h * 2 + 16)), (0, 0, 0, 0))
     ld = ImageDraw.Draw(leaf)
     lcx, lcy = leaf.size[0] / 2, leaf.size[1] / 2
+    # inclusive bounds; drawn at 4x then downscaled for anti-aliasing
     ld.ellipse([lcx - w, lcy - h / 2, lcx + w, lcy + h / 2], fill=color + (255,))
-    # vein
-    ld.line([(lcx, lcy - h / 2 + 2), (lcx, lcy + h / 2 - 2)], fill=(255, 255, 255, 110), width=max(1, int(size * 0.02)))
-    leaf = leaf.rotate(angle, expand=True)
+    # vein (subtle off-white)
+    vein_w = max(1 * scale, int(size * 0.02 * scale))
+    ld.line([(lcx, lcy - h / 2 + 4 * scale), (lcx, lcy + h / 2 - 4 * scale)],
+            fill=(255, 255, 255, 110), width=vein_w)
+    leaf = leaf.rotate(angle, resample=Image.BICUBIC, expand=True)
+    # downsample to target size for smooth edges
+    target = (int(leaf.size[0] / scale), int(leaf.size[1] / scale))
+    leaf = leaf.resize(target, Image.LANCZOS)
     base = d._image
     base.paste(leaf, (int(cx - leaf.size[0] / 2), int(cy - leaf.size[1] / 2)), leaf)
 
