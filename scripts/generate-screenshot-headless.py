@@ -342,37 +342,6 @@ html, body {{
   border-left: 8px solid #FFFFFF;
   margin-left: 2px;
 }}
-.cws-bag {{
-  width: 24px;
-  height: 20px;
-  background: #F5F5F5;
-  border: 1px solid {c["toolbarButtonIcon"]};
-  border-radius: 4px;
-  position: relative;
-}}
-.cws-bag::before {{
-  content: "";
-  position: absolute;
-  top: -6px;
-  left: 4px;
-  width: 14px;
-  height: 10px;
-  border: 2px solid {c["toolbarButtonIcon"]};
-  border-bottom: none;
-  border-radius: 8px 8px 0 0;
-}}
-.cws-dots {{
-  position: absolute;
-  bottom: 4px;
-  left: 3px;
-  display: flex;
-  gap: 3px;
-}}
-.cws-dots span {{
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-}}
 .plus {{
   width: 24px;
   height: 24px;
@@ -467,10 +436,6 @@ html, body {{
       <div class="shortcut">
         <div class="tile"><div class="youtube-play"></div></div>
         <div class="tile-label">YouTube</div>
-      </div>
-      <div class="shortcut">
-        <div class="tile"><div class="cws-bag"><div class="cws-dots"><span style="background:#EA4335"></span><span style="background:#FBBC05"></span><span style="background:#34A853"></span></div></div></div>
-        <div class="tile-label">Chrome Web Store</div>
       </div>
       <div class="shortcut">
         <div class="tile"><div class="plus"></div></div>

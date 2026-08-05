@@ -228,7 +228,7 @@ def ntp_mockup(W, H):
     sc_y = sb_y + sb_h + int(50 * s)
     sc_size = int(64 * s)
     gap = int(48 * s)
-    total_w = 3 * sc_size + 2 * gap
+    total_w = 2 * sc_size + 1 * gap
     sx = (W - total_w) / 2
 
     # YouTube tile
@@ -241,20 +241,6 @@ def ntp_mockup(W, H):
     d.polygon([(yt_cx - 4, yt_cy - 5), (yt_cx + 6, yt_cy), (yt_cx - 4, yt_cy + 5)], fill=WHITE)
     nf = font(int(13 * s))
     draw_center(d, sx + sc_size / 2, sc_y + sc_size + int(18 * s), "YouTube", nf, TEXT)
-    sx += sc_size + gap
-
-    # Chrome Web Store tile
-    d.rounded_rectangle([sx, sc_y, sx + sc_size, sc_size + sc_y],
-                        radius=int(16 * s), fill=ACTIVE_TAB, outline=(139, 160, 133), width=1)
-    cws_cx = sx + sc_size / 2
-    cws_cy = sc_y + sc_size / 2
-    # shopping bag body
-    d.rounded_rectangle([cws_cx - 12, cws_cy - 8, cws_cx + 12, cws_cy + 12],
-                        radius=int(5 * s), fill=(245, 245, 245), outline=TEXT_SOFT, width=1)
-    # handle
-    d.arc([cws_cx - 8, cws_cy - 16, cws_cx + 8, cws_cy + 2], start=0, end=180,
-          fill=TEXT_SOFT, width=2)
-    draw_center(d, sx + sc_size / 2, sc_y + sc_size + int(18 * s), "Chrome Web Store", nf, TEXT)
     sx += sc_size + gap
 
     # Add shortcut tile
