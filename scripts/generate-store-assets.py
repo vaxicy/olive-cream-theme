@@ -387,11 +387,12 @@ def make_promo_big():
     d = ImageDraw.Draw(img, "RGBA")
     d.rectangle([0, 0, W, int(10)], fill=FRAME)
 
-    # leaf cluster decoration (right)
-    draw_leaf(d, W - 200, H / 2 - 30, 230, ACTIVE_TAB, angle=22)
-    draw_leaf(d, W - 110, H / 2 + 70, 170, FRAME, angle=-15)
-    # golden accent dot
-    d.ellipse([W - 250, H / 2 + 120, W - 210, H / 2 + 160], fill=ACCENT)
+    # single leaf decoration (right) - accent green, stands out from background
+    draw_leaf(d, W - 210, H / 2 - 40, 240, ACTIVE_TAB, angle=22)
+    # golden accent dot, balanced lower-right under the leaf
+    d.ellipse([W - 240, H / 2 + 130, W - 200, H / 2 + 170], fill=ACCENT)
+    # small accent dot for visual rhythm
+    d.ellipse([W - 120, H / 2 - 120, W - 96, H / 2 - 96], fill=ACCENT)
 
     # title
     tf = font(66, bold=True)
