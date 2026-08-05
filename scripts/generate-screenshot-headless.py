@@ -64,8 +64,10 @@ def build_html(colors):
 <style>
 * {{ margin: 0; padding: 0; box-sizing: border-box; }}
 html, body {{
-  width: 1280px;
-  height: 800px;
+  width: 100%;
+  height: 100%;
+  min-width: 1280px;
+  min-height: 800px;
   overflow: hidden;
   font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background: {c["ntpBackground"]};
@@ -486,10 +488,19 @@ html, body {{
 def screenshot(html_content: str, out_path: Path, width: int = 1280, height: int = 800):
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        page = browser.new_page(viewport={"width": width, "height": height})
+        context = browser.new_context(
+            viewport={"width": width, "height": height},
+            device_scale_factor=1,
+        )
+        page = context.new_page()
         page.set_content(html_content)
         page.wait_for_load_state("networkidle")
-        page.screenshot(path=str(out_path), full_page=False)
+        page.screenshot(
+            path=str(out_path),
+            full_page=False,
+            clip={"x": 0, "y": 0, "width": width, "height": height},
+        )
+        context.close()
         browser.close()
 
 
