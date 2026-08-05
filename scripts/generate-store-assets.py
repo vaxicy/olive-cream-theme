@@ -18,7 +18,7 @@ import sys
 CREAM       = (250, 247, 242)   # #FAF7F2 toolbar / ntp bg (more milky)
 FRAME       = (207, 217, 202)   # #CFD9CA frame / sidebar-ish (pastel)
 ACTIVE_TAB  = (157, 175, 152)   # #9DAF98 active tab (softer)
-ACCENT      = (205, 175, 125)   # #CDAF7D golden accent (lower saturation)
+ACCENT      = (168, 192, 154)   # #A8C09A pastel green accent (lower saturation)
 TEXT        = (92, 100, 88)     # #5C6458 text (eased contrast)
 TEXT_SOFT   = (135, 145, 128)   # tab_background_text (lighter)
 WHITE       = (255, 255, 255)
@@ -188,7 +188,7 @@ def ntp_mockup(W, H):
     # ---------- main content: Google logo ----------
     logo_y = bm_y + bm_h + int(120 * s)
     logo_f = font(int(92 * s), bold=True)
-    # theme-aware "Google" palette: warm gold + olive green alternation
+    # theme-aware "Google" palette: pastel greens (light ACCENT + deeper ACTIVE_TAB) alternation
     colors = [ACCENT, ACTIVE_TAB, ACCENT, ACTIVE_TAB, ACCENT, ACTIVE_TAB]
     letters = ["G", "o", "o", "g", "l", "e"]
     # compute total width with tight tracking (0.78 of each letter's advance)
@@ -233,7 +233,7 @@ def ntp_mockup(W, H):
 
     # YouTube tile
     d.rounded_rectangle([sx, sc_y, sx + sc_size, sc_y + sc_size],
-                        radius=int(16 * s), fill=CARD, outline=LINE, width=1)
+                        radius=int(16 * s), fill=ACTIVE_TAB, outline=(139, 160, 133), width=1)
     yt_cx = sx + sc_size / 2
     yt_cy = sc_y + sc_size / 2
     d.rounded_rectangle([yt_cx - 14, yt_cy - 10, yt_cx + 14, yt_cy + 10],
@@ -245,7 +245,7 @@ def ntp_mockup(W, H):
 
     # Chrome Web Store tile
     d.rounded_rectangle([sx, sc_y, sx + sc_size, sc_size + sc_y],
-                        radius=int(16 * s), fill=CARD, outline=LINE, width=1)
+                        radius=int(16 * s), fill=ACTIVE_TAB, outline=(139, 160, 133), width=1)
     cws_cx = sx + sc_size / 2
     cws_cy = sc_y + sc_size / 2
     # shopping bag body
@@ -259,7 +259,7 @@ def ntp_mockup(W, H):
 
     # Add shortcut tile
     d.rounded_rectangle([sx, sc_y, sx + sc_size, sc_y + sc_size],
-                        radius=int(16 * s), fill=CARD, outline=LINE, width=1)
+                        radius=int(16 * s), fill=ACTIVE_TAB, outline=(139, 160, 133), width=1)
     plus_cx = sx + sc_size / 2
     plus_cy = sc_y + sc_size / 2
     d.line([(plus_cx - 8, plus_cy), (plus_cx + 8, plus_cy)], fill=TEXT_SOFT, width=2)
@@ -269,12 +269,12 @@ def ntp_mockup(W, H):
     # ---------- top-right Gmail / Images links (below bookmarks bar) ----------
     rf = font(int(13 * s))
     rx = W - int(120 * s)
-    draw_left(d, rx, int(136 * s), "Gmail", rf, TEXT_SOFT)
+    draw_left(d, rx, int(112 * s), "Gmail", rf, TEXT_SOFT)
     rx += text_w(d, "Gmail", rf) + int(24 * s)
-    draw_left(d, rx, int(136 * s), "Images", rf, TEXT_SOFT)
+    draw_left(d, rx, int(112 * s), "Images", rf, TEXT_SOFT)
     # grid menu icon
     mx = rx + text_w(d, "Images", rf) + int(24 * s)
-    my = int(136 * s)
+    my = int(112 * s)
     for row in range(3):
         for col in range(3):
             d.rectangle([mx + col * 5, my - 6 + row * 5, mx + 3 + col * 5, my - 3 + row * 5], fill=TEXT_SOFT)

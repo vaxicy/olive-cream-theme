@@ -207,7 +207,7 @@ html, body {{
 }}
 .top-links {{
   position: absolute;
-  top: 136px;
+  top: 112px;
   right: 18px;
   display: flex;
   align-items: center;
@@ -230,7 +230,7 @@ html, body {{
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #C8A96B;
+  background: #9DAF98;
 }}
 .main {{
   position: relative;
@@ -247,12 +247,12 @@ html, body {{
   margin-bottom: 34px;
   font-family: "Product Sans", "Segoe UI", sans-serif;
 }}
-.logo .g1 {{ color: #4285F4; }}
-.logo .o1 {{ color: #EA4335; }}
-.logo .o2 {{ color: #FBBC05; }}
-.logo .g2 {{ color: #4285F4; }}
-.logo .l  {{ color: #34A853; }}
-.logo .e  {{ color: #EA4335; }}
+.logo .g1 {{ color: #9DAF98; }}
+.logo .o1 {{ color: #C8A96B; }}
+.logo .o2 {{ color: #9DAF98; }}
+.logo .g2 {{ color: #C8A96B; }}
+.logo .l  {{ color: #9DAF98; }}
+.logo .e  {{ color: #C8A96B; }}
 .search-box {{
   width: 600px;
   height: 52px;
@@ -314,8 +314,8 @@ html, body {{
   width: 64px;
   height: 64px;
   border-radius: 16px;
-  background: #FFFDF8;
-  border: 1px solid #E1DCD1;
+  background: #9DAF98;
+  border: 1px solid #8BA085;
   display: flex;
   align-items: center;
   justify-content: center;
