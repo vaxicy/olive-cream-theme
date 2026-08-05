@@ -94,7 +94,7 @@ def draw_leaf(d, cx, cy, size, color, angle=20, fill_ratio=1.0):
 # ============================================================
 def ntp_mockup(W, H):
     """Draw a realistic Chrome New Tab Page screenshot using the theme palette."""
-    img = Image.new("RGB", (W, H), CREAM)
+    img = Image.new("RGB", (W, H), FRAME)
     d = ImageDraw.Draw(img, "RGBA")
     s = W / 1280.0
 
@@ -113,7 +113,7 @@ def ntp_mockup(W, H):
     ac_x = in_x + in_w + int(6 * s)
     ac_w = int(200 * s)
     d.rounded_rectangle([ac_x, tab_y, ac_x + ac_w, tab_y + tab_h],
-                        radius=int(10 * s), fill=CREAM)
+                        radius=int(10 * s), fill=FRAME)
     tf = font(int(14 * s))
     draw_left(d, in_x + int(34 * s), tab_y + tab_h / 2, "Extensions", tf, TEXT_SOFT)
     draw_left(d, ac_x + int(34 * s), tab_y + tab_h / 2, "New Tab", tf, TEXT)
@@ -130,7 +130,7 @@ def ntp_mockup(W, H):
     # ---------- toolbar / omnibox row ----------
     bar_y = tab_y + tab_h + int(6 * s)
     bar_h = int(44 * s)
-    d.rectangle([0, bar_y, W, bar_y + bar_h], fill=CREAM)
+    d.rectangle([0, bar_y, W, bar_y + bar_h], fill=FRAME)
 
     # nav buttons (left)
     nx = int(18 * s)
@@ -179,7 +179,7 @@ def ntp_mockup(W, H):
     # ---------- bookmarks bar ----------
     bm_y = bar_y + bar_h + int(2 * s)
     bm_h = int(32 * s)
-    d.rectangle([0, bm_y, W, bm_y + bm_h], fill=CREAM)
+    d.rectangle([0, bm_y, W, bm_y + bm_h], fill=FRAME)
     bmf = font(int(12 * s))
     bmx = int(14 * s)
     for name in ["Apps", "AI", "UI", "Tools", "Models", "Nav", "G", "Dev", "Temp", "API"]:
@@ -299,7 +299,7 @@ def make_screenshot_browser():
 # ============================================================
 def make_screenshot_palette():
     W, H = 1280, 800
-    img = Image.new("RGB", (W, H), CREAM)
+    img = Image.new("RGB", (W, H), FRAME)
     d = ImageDraw.Draw(img, "RGBA")
 
     # Header
@@ -309,8 +309,8 @@ def make_screenshot_palette():
     draw_left(d, 60, 120, "A peaceful natural workspace inside your browser.", sf, TEXT_SOFT)
 
     # color swatches
-    sw = [("Toolbar", CREAM, TEXT), ("Frame", FRAME, TEXT),
-          ("Active Tab", ACTIVE_TAB, CREAM_LT), ("Accent", ACCENT, TEXT),
+    sw = [("Toolbar", FRAME, TEXT), ("Frame", FRAME, TEXT),
+          ("Active Tab", FRAME, TEXT), ("Accent", ACCENT, TEXT),
           ("Text", TEXT, CREAM_LT)]
     sw_s = 200
     gap = 30
@@ -354,7 +354,7 @@ def make_screenshot_palette():
 # ============================================================
 def make_promo_small():
     W, H = 440, 280
-    img = Image.new("RGB", (W, H), CREAM)
+    img = Image.new("RGB", (W, H), FRAME)
     d = ImageDraw.Draw(img, "RGBA")
     # soft frame border
     d.rectangle([0, 0, W, int(8)], fill=FRAME)
@@ -383,7 +383,7 @@ def make_promo_small():
 # ============================================================
 def make_promo_big():
     W, H = 1400, 560
-    img = Image.new("RGB", (W, H), CREAM)
+    img = Image.new("RGB", (W, H), FRAME)
     d = ImageDraw.Draw(img, "RGBA")
     d.rectangle([0, 0, W, int(10)], fill=FRAME)
 

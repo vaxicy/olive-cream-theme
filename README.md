@@ -18,9 +18,9 @@
 
 | Element | Color | Hex |
 |---------|-------|-----|
-| Toolbar | Warm Cream | `#FAF7F2` |
+| Toolbar | Soft Sage (matches frame) | `#EDF2EA` |
 | Frame | Light Pastel Olive | `#EDF2EA` |
-| Active Tab | Soft Sage | `#A8C09A` |
+| Active Tab | Soft Sage (matches frame) | `#EDF2EA` |
 | Accent | Deeper Pastel Green | `#B8D4A8` |
 | Text | Deep Olive | `#5C6458` |
 
@@ -49,9 +49,9 @@
 
 | 元素 | 颜色 | 色值 |
 |------|------|------|
-| 工具栏 | 暖奶油色 | `#FAF7F2` |
+| 工具栏 | 柔和鼠尾草绿（与窗框同色） | `#EDF2EA` |
 | 窗框 | 浅粉彩橄榄绿 | `#EDF2EA` |
-| 当前标签页 | 柔和鼠尾草绿 | `#A8C09A` |
+| 当前标签页 | 柔和鼠尾草绿（与窗框同色） | `#EDF2EA` |
 | 强调色 | 粉彩绿（更实） | `#B8D4A8` |
 | 文字 | 深橄榄色 | `#5C6458` |
 
