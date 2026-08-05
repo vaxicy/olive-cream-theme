@@ -178,7 +178,7 @@ html, body {{
 }}
 .ai-badge {{
   font-size: 11px;
-  color: #C8A96B;
+  color: {c["buttonBackground"]};
   background: rgba(240, 245, 255, 0.7);
   padding: 2px 8px;
   border-radius: 10px;
@@ -248,11 +248,11 @@ html, body {{
   font-family: "Product Sans", "Segoe UI", sans-serif;
 }}
 .logo .g1 {{ color: #9DAF98; }}
-.logo .o1 {{ color: #C8A96B; }}
+.logo .o1 {{ color: #A8C09A; }}
 .logo .o2 {{ color: #9DAF98; }}
-.logo .g2 {{ color: #C8A96B; }}
+.logo .g2 {{ color: #A8C09A; }}
 .logo .l  {{ color: #9DAF98; }}
-.logo .e  {{ color: #C8A96B; }}
+.logo .e  {{ color: #A8C09A; }}
 .search-box {{
   width: 600px;
   height: 52px;
@@ -314,7 +314,7 @@ html, body {{
   width: 64px;
   height: 64px;
   border-radius: 16px;
-  background: #9DAF98;
+  background: {c["buttonBackground"]};
   border: 1px solid #8BA085;
   display: flex;
   align-items: center;

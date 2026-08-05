@@ -12,17 +12,17 @@
 
 ## English
 
-**Olive Cream Theme** brings a calm, elegant, and natural feel to your Chrome browser. With soft olive greens, warm cream tones, and a refined golden accent, it turns every browsing session into a peaceful retreat.
+**Olive Cream Theme** brings a calm, elegant, and natural feel to your Chrome browser. With soft olive greens, warm cream tones, and a refined pastel green accent, it turns every browsing session into a peaceful retreat.
 
 ### Color Palette
 
 | Element | Color | Hex |
 |---------|-------|-----|
-| Toolbar | Warm Cream | `#F7F4ED` |
-| Frame | Soft Olive | `#C7D3C0` |
-| Active Tab | Muted Sage | `#8FA28A` |
-| Accent | Golden Olive | `#C8A96B` |
-| Text | Deep Olive | `#4D5548` |
+| Toolbar | Warm Cream | `#FAF7F2` |
+| Frame | Soft Olive | `#CFD9CA` |
+| Active Tab | Muted Sage | `#9DAF98` |
+| Accent | Pastel Green | `#A8C09A` |
+| Text | Deep Olive | `#5C6458` |
 
 ### Features
 
@@ -43,17 +43,17 @@
 
 ## 中文
 
-**Olive Cream Theme（橄榄奶油主题）** 为你的 Chrome 浏览器带来一份宁静、优雅、自然的气息。柔和的橄榄绿、温暖的奶油色，搭配精致的橄榄金点缀，让每一次浏览都像在安静的午后咖啡馆里阅读。
+**Olive Cream Theme（橄榄奶油主题）** 为你的 Chrome 浏览器带来一份宁静、优雅、自然的气息。柔和的橄榄绿、温暖的奶油色，搭配精致的粉彩绿点缀，让每一次浏览都像在安静的午后咖啡馆里阅读。
 
 ### 配色方案
 
 | 元素 | 颜色 | 色值 |
 |------|------|------|
-| 工具栏 | 暖奶油色 | `#F7F4ED` |
-| 窗框 | 柔和橄榄绿 | `#C7D3C0` |
-| 当前标签页 | 鼠尾草绿 | `#8FA28A` |
-| 强调色 | 橄榄金色 | `#C8A96B` |
-| 文字 | 深橄榄色 | `#4D5548` |
+| 工具栏 | 暖奶油色 | `#FAF7F2` |
+| 窗框 | 柔和橄榄绿 | `#CFD9CA` |
+| 当前标签页 | 鼠尾草绿 | `#9DAF98` |
+| 强调色 | 粉彩绿 | `#A8C09A` |
+| 文字 | 深橄榄色 | `#5C6458` |
 
 ### 特点
 
