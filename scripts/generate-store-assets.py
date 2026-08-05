@@ -299,7 +299,8 @@ def make_screenshot_browser():
 # ============================================================
 def make_screenshot_palette():
     W, H = 1280, 800
-    img = Image.new("RGB", (W, H), FRAME)
+    # Use a clean near-white background so the pastel theme swatches stand out
+    img = Image.new("RGB", (W, H), CREAM_LT)
     d = ImageDraw.Draw(img, "RGBA")
 
     # Header
@@ -308,9 +309,9 @@ def make_screenshot_palette():
     sf = font(20)
     draw_left(d, 60, 120, "A peaceful natural workspace inside your browser.", sf, TEXT_SOFT)
 
-    # color swatches
+    # color swatches (Active Tab uses the real active-tab green, not frame)
     sw = [("Toolbar", FRAME, TEXT), ("Frame", FRAME, TEXT),
-          ("Active Tab", FRAME, TEXT), ("Accent", ACCENT, TEXT),
+          ("Active Tab", ACTIVE_TAB, TEXT), ("Accent", ACCENT, TEXT),
           ("Text", TEXT, CREAM_LT)]
     sw_s = 200
     gap = 30
