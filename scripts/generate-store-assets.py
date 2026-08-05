@@ -87,100 +87,226 @@ def draw_leaf(d, cx, cy, size, color, angle=20, fill_ratio=1.0):
 
 
 # ============================================================
-#  Browser mockup (used by screenshots)
+#  Chrome New Tab Page mockup (used by screenshot 1)
 # ============================================================
-def browser_mockup(W, H, title_text, page_title, page_lines, accent_chip):
+def ntp_mockup(W, H):
+    """Draw a realistic Chrome New Tab Page screenshot using the theme palette."""
     img = Image.new("RGB", (W, H), CREAM)
     d = ImageDraw.Draw(img, "RGBA")
-    s = W / 1280.0  # scale base
+    s = W / 1280.0
 
-    tb_h = int(64 * s)
-    # window bar / toolbar
-    d.rectangle([0, 0, W, tb_h], fill=CREAM)
-    # frame top edge
-    d.rectangle([0, 0, W, int(6 * s)], fill=FRAME)
+    # ---------- top window frame ----------
+    d.rectangle([0, 0, W, int(4 * s)], fill=FRAME)
 
-    # tabs area background (frame color strip behind tabs)
-    tabs_y = int(8 * s)
+    # ---------- tab bar ----------
     tab_h = int(40 * s)
-    tab_w = int(230 * s)
-    tab_x0 = int(14 * s)
+    tab_y = int(8 * s)
     # inactive tab
-    d.rounded_rectangle([tab_x0, tabs_y, tab_x0 + tab_w, tabs_y + tab_h],
+    in_x = int(14 * s)
+    in_w = int(180 * s)
+    d.rounded_rectangle([in_x, tab_y, in_x + in_w, tab_y + tab_h],
                         radius=int(10 * s), fill=FRAME)
     # active tab
-    at_x = tab_x0 + tab_w + int(6 * s)
-    d.rounded_rectangle([at_x, tabs_y, at_x + tab_w, tabs_y + tab_h],
-                        radius=int(10 * s), fill=ACTIVE_TAB)
-    tf = font(int(15 * s))
-    draw_left(d, tab_x0 + int(14 * s), tabs_y + tab_h / 2, "New Tab", tf, TEXT_SOFT)
-    draw_left(d, at_x + int(14 * s), tabs_y + tab_h / 2, page_title, tf, CREAM_LT)
+    ac_x = in_x + in_w + int(6 * s)
+    ac_w = int(200 * s)
+    d.rounded_rectangle([ac_x, tab_y, ac_x + ac_w, tab_y + tab_h],
+                        radius=int(10 * s), fill=CREAM)
+    tf = font(int(14 * s))
+    draw_left(d, in_x + int(34 * s), tab_y + tab_h / 2, "Extensions", tf, TEXT_SOFT)
+    draw_left(d, ac_x + int(34 * s), tab_y + tab_h / 2, "New Tab", tf, TEXT)
+    # close 'x' on active tab
+    cx = ac_x + ac_w - int(22 * s)
+    cy = tab_y + tab_h / 2
+    d.line([(cx - 4, cy - 4), (cx + 4, cy + 4)], fill=TEXT_SOFT, width=1)
+    d.line([(cx - 4, cy + 4), (cx + 4, cy - 4)], fill=TEXT_SOFT, width=1)
+    # new-tab '+' button
+    plus_x = ac_x + ac_w + int(14 * s)
+    d.line([(plus_x - 4, tab_y + tab_h / 2), (plus_x + 4, tab_y + tab_h / 2)], fill=TEXT_SOFT, width=1)
+    d.line([(plus_x, tab_y + tab_h / 2 - 4), (plus_x, tab_y + tab_h / 2 + 4)], fill=TEXT_SOFT, width=1)
 
-    # toolbar (omnibox row) below tabs
-    omni_y = tabs_y + tab_h + int(6 * s)
-    omni_h = int(40 * s)
-    d.rectangle([0, omni_y, W, omni_y + omni_h], fill=CREAM)
+    # ---------- toolbar / omnibox row ----------
+    bar_y = tab_y + tab_h + int(6 * s)
+    bar_h = int(44 * s)
+    d.rectangle([0, bar_y, W, bar_y + bar_h], fill=CREAM)
+
+    # nav buttons (left)
+    nx = int(18 * s)
+    ny = bar_y + bar_h / 2
+    # back arrow
+    d.polygon([(nx, ny - 5), (nx - 5, ny), (nx, ny + 5)], fill=TEXT_SOFT)
+    d.line([(nx - 5, ny), (nx + 5, ny)], fill=TEXT_SOFT, width=1)
+    nx += int(32 * s)
+    # forward arrow
+    d.polygon([(nx, ny - 5), (nx + 5, ny), (nx, ny + 5)], fill=TEXT_SOFT)
+    d.line([(nx - 5, ny), (nx + 5, ny)], fill=TEXT_SOFT, width=1)
+    nx += int(32 * s)
+    # refresh circle arrow
+    d.arc([nx - 6, ny - 6, nx + 6, ny + 6], start=30, end=330, fill=TEXT_SOFT, width=2)
+    d.polygon([(nx + 5, ny - 3), (nx + 8, ny - 8), (nx + 2, ny - 7)], fill=TEXT_SOFT)
+    nx += int(32 * s)
+    # home icon
+    d.polygon([(nx, ny - 6), (nx - 7, ny + 1), (nx - 4, ny + 1), (nx - 4, ny + 6),
+               (nx + 4, ny + 6), (nx + 4, ny + 1), (nx + 7, ny + 1)], fill=TEXT_SOFT)
+
     # omnibox
-    ox = int(14 * s)
-    ow = int(W - 28 * s)
-    d.rounded_rectangle([ox, omni_y, ox + ow, omni_y + omni_h],
-                        radius=int(20 * s), fill=CREAM_LT, outline=LINE, width=max(1, int(s)))
+    ox = int(130 * s)
+    oy = bar_y + int(6 * s)
+    ow = W - ox - int(220 * s)
+    oh = int(32 * s)
+    d.rounded_rectangle([ox, oy, ox + ow, oy + oh], radius=int(16 * s),
+                        fill=CREAM_LT, outline=LINE, width=max(1, int(s)))
+    # site info / Google icon
+    d.ellipse([ox + int(10 * s), oy + oh / 2 - int(7 * s),
+               ox + int(24 * s), oy + oh / 2 + int(7 * s)], fill=FRAME)
     of = font(int(14 * s))
-    draw_left(d, ox + int(20 * s), omni_y + omni_h / 2, title_text, of, TEXT)
-    # extension icon dots (right)
-    for i in range(3):
-        cx = W - int(20 * s) - i * int(22 * s)
-        cy = omni_y + omni_h / 2
-        d.ellipse([cx - int(7 * s), cy - int(7 * s), cx + int(7 * s), cy + int(7 * s)], fill=FRAME)
+    draw_left(d, ox + int(34 * s), oy + oh / 2, "Search Google or type a URL", of, TEXT_SOFT)
+    # AI mode badge (right side of omnibox)
+    ai_w = int(70 * s)
+    ai_x = ox + ow - ai_w - int(10 * s)
+    d.rounded_rectangle([ai_x, oy + int(5 * s), ai_x + ai_w, oy + oh - int(5 * s)],
+                        radius=int(10 * s), fill=(240, 245, 255, 180))
+    draw_center(d, ai_x + ai_w / 2, oy + oh / 2, "AI Mode", font(int(11 * s)), ACCENT)
 
-    # main content area
-    content_y = omni_y + omni_h + int(6 * s)
-    # sidebar (frame tint)
-    sb_w = int(220 * s)
-    d.rectangle([0, content_y, sb_w, H], fill=FRAME)
-    # sidebar items
-    sf = font(int(14 * s))
-    for i in range(6):
-        yy = content_y + int(20 * s) + i * int(34 * s)
-        if i == 0:
-            d.rounded_rectangle([int(12 * s), yy, sb_w - int(12 * s), yy + int(26 * s)],
-                                radius=int(6 * s), fill=ACTIVE_TAB)
-            draw_left(d, int(24 * s), yy + int(13 * s), accent_chip, sf, CREAM_LT)
-        else:
-            draw_left(d, int(24 * s), yy + int(13 * s), "Item %d" % (i + 1), sf, TEXT)
+    # toolbar extension icons (right)
+    ex_x = W - int(18 * s)
+    for _ in range(5):
+        d.ellipse([ex_x - int(7 * s), ny - int(7 * s), ex_x + int(7 * s), ny + int(7 * s)], fill=FRAME)
+        ex_x -= int(26 * s)
 
-    # content cards on the right
-    cx0 = sb_w + int(24 * s)
-    cw = W - cx0 - int(24 * s)
-    ch = int(90 * s)
-    gap = int(16 * s)
-    yy = content_y + int(20 * s)
-    hf = font(int(18 * s), bold=True)
-    pf = font(int(14 * s))
-    for i, (head, body) in enumerate(page_lines):
-        d.rounded_rectangle([cx0, yy, cx0 + cw, yy + ch], radius=int(10 * s), fill=CARD, outline=LINE, width=max(1, int(s)))
-        # accent left bar
-        d.rounded_rectangle([cx0, yy, cx0 + int(6 * s), yy + ch], radius=int(3 * s), fill=ACCENT)
-        draw_left(d, cx0 + int(22 * s), yy + int(24 * s), head, hf, TEXT)
-        draw_left(d, cx0 + int(22 * s), yy + int(52 * s), body, pf, TEXT_SOFT)
-        yy += ch + gap
+    # ---------- bookmarks bar ----------
+    bm_y = bar_y + bar_h + int(2 * s)
+    bm_h = int(32 * s)
+    d.rectangle([0, bm_y, W, bm_y + bm_h], fill=CREAM)
+    bmf = font(int(12 * s))
+    bmx = int(14 * s)
+    for name in ["Apps", "AI", "UI", "Tools", "Models", "Nav", "G", "Dev", "Temp", "API"]:
+        draw_left(d, bmx, bm_y + bm_h / 2, name, bmf, TEXT_SOFT)
+        bmx += text_w(d, name, bmf) + int(28 * s)
+
+    # ---------- main content: Google logo ----------
+    logo_y = bm_y + bm_h + int(120 * s)
+    logo_f = font(int(92 * s), bold=True)
+    # theme-aware "Google" palette: warm gold + olive green alternation
+    colors = [ACCENT, ACTIVE_TAB, ACCENT, ACTIVE_TAB, ACCENT, ACTIVE_TAB]
+    letters = ["G", "o", "o", "g", "l", "e"]
+    # compute total width with tight tracking (0.78 of each letter's advance)
+    tracking = 0.78
+    total = sum(text_w(d, ch, logo_f) * tracking for ch in letters)
+    lx = (W - total) / 2
+    for ch, col in zip(letters, colors):
+        w = text_w(d, ch, logo_f)
+        draw_center(d, lx + w / 2, logo_y, ch, logo_f, col)
+        lx += w * tracking
+
+    # ---------- search box ----------
+    sb_y = logo_y + int(70 * s)
+    sb_h = int(52 * s)
+    sb_x = int(W / 2 - 300 * s)
+    sb_w = int(600 * s)
+    d.rounded_rectangle([sb_x, sb_y, sb_x + sb_w, sb_y + sb_h], radius=int(26 * s),
+                        fill=WHITE, outline=LINE, width=1)
+    # search icon
+    si_x = sb_x + int(20 * s)
+    si_y = sb_y + sb_h / 2
+    d.ellipse([si_x - 6, si_y - 6, si_x + 2, si_y + 2], outline=TEXT_SOFT, width=2)
+    d.line([(si_x + 2, si_y + 2), (si_x + 7, si_y + 7)], fill=TEXT_SOFT, width=2)
+    sf2 = font(int(16 * s))
+    draw_left(d, sb_x + int(44 * s), sb_y + sb_h / 2, "Search Google or type a URL", sf2, TEXT_SOFT)
+    # mic icon
+    mic_x = sb_x + sb_w - int(54 * s)
+    d.ellipse([mic_x - 5, si_y - 6, mic_x + 5, si_y + 2], outline=TEXT_SOFT, width=2)
+    d.line([(mic_x, si_y + 2), (mic_x, si_y + 7)], fill=TEXT_SOFT, width=2)
+    d.arc([mic_x - 7, si_y - 4, mic_x + 7, si_y + 8], start=0, end=180, fill=TEXT_SOFT, width=2)
+    # camera / lens icon
+    cam_x = sb_x + sb_w - int(24 * s)
+    d.ellipse([cam_x - 7, si_y - 7, cam_x + 7, si_y + 7], outline=TEXT_SOFT, width=2)
+    d.ellipse([cam_x - 2, si_y - 2, cam_x + 2, si_y + 2], outline=TEXT_SOFT, width=1)
+
+    # ---------- shortcuts ----------
+    sc_y = sb_y + sb_h + int(50 * s)
+    sc_size = int(64 * s)
+    gap = int(48 * s)
+    total_w = 3 * sc_size + 2 * gap
+    sx = (W - total_w) / 2
+
+    # YouTube tile
+    d.rounded_rectangle([sx, sc_y, sx + sc_size, sc_y + sc_size],
+                        radius=int(16 * s), fill=CARD, outline=LINE, width=1)
+    yt_cx = sx + sc_size / 2
+    yt_cy = sc_y + sc_size / 2
+    d.rounded_rectangle([yt_cx - 14, yt_cy - 10, yt_cx + 14, yt_cy + 10],
+                        radius=int(6 * s), fill=(255, 0, 0))
+    d.polygon([(yt_cx - 4, yt_cy - 5), (yt_cx + 6, yt_cy), (yt_cx - 4, yt_cy + 5)], fill=WHITE)
+    nf = font(int(13 * s))
+    draw_center(d, sx + sc_size / 2, sc_y + sc_size + int(18 * s), "YouTube", nf, TEXT)
+    sx += sc_size + gap
+
+    # Chrome Web Store tile
+    d.rounded_rectangle([sx, sc_y, sx + sc_size, sc_size + sc_y],
+                        radius=int(16 * s), fill=CARD, outline=LINE, width=1)
+    cws_cx = sx + sc_size / 2
+    cws_cy = sc_y + sc_size / 2
+    # shopping bag body
+    d.rounded_rectangle([cws_cx - 12, cws_cy - 8, cws_cx + 12, cws_cy + 12],
+                        radius=int(5 * s), fill=(245, 245, 245), outline=TEXT_SOFT, width=1)
+    # handle
+    d.arc([cws_cx - 8, cws_cy - 16, cws_cx + 8, cws_cy + 2], start=0, end=180,
+          fill=TEXT_SOFT, width=2)
+    # chrome colors dots
+    d.ellipse([cws_cx - 7, cws_cy - 2, cws_cx - 3, cws_cy + 2], fill=(234, 67, 53))
+    d.ellipse([cws_cx - 1, cws_cy - 2, cws_cx + 3, cws_cy + 2], fill=(251, 188, 5))
+    d.ellipse([cws_cx + 5, cws_cy - 2, cws_cx + 9, cws_cy + 2], fill=(52, 168, 83))
+    draw_center(d, sx + sc_size / 2, sc_y + sc_size + int(18 * s), "Chrome Web Store", nf, TEXT)
+    sx += sc_size + gap
+
+    # Add shortcut tile
+    d.rounded_rectangle([sx, sc_y, sx + sc_size, sc_y + sc_size],
+                        radius=int(16 * s), fill=CARD, outline=LINE, width=1)
+    plus_cx = sx + sc_size / 2
+    plus_cy = sc_y + sc_size / 2
+    d.line([(plus_cx - 8, plus_cy), (plus_cx + 8, plus_cy)], fill=TEXT_SOFT, width=2)
+    d.line([(plus_cx, plus_cy - 8), (plus_cx, plus_cy + 8)], fill=TEXT_SOFT, width=2)
+    draw_center(d, sx + sc_size / 2, sc_y + sc_size + int(18 * s), "Add shortcut", nf, TEXT)
+
+    # ---------- top-right Gmail / Images links ----------
+    rf = font(int(13 * s))
+    rx = W - int(120 * s)
+    draw_left(d, rx, int(50 * s), "Gmail", rf, TEXT_SOFT)
+    rx += text_w(d, "Gmail", rf) + int(24 * s)
+    draw_left(d, rx, int(50 * s), "Images", rf, TEXT_SOFT)
+    # grid menu icon
+    mx = rx + text_w(d, "Images", rf) + int(24 * s)
+    my = int(50 * s)
+    for row in range(3):
+        for col in range(3):
+            d.rectangle([mx + col * 5, my - 6 + row * 5, mx + 3 + col * 5, my - 3 + row * 5], fill=TEXT_SOFT)
+    # avatar
+    ax = mx + int(28 * s)
+    d.ellipse([ax - 10, my - 10, ax + 10, my + 10], fill=ACCENT)
+
+    # ---------- bottom-right customize button ----------
+    cb_w = int(150 * s)
+    cb_h = int(36 * s)
+    cb_x = W - cb_w - int(24 * s)
+    cb_y = H - cb_h - int(24 * s)
+    d.rounded_rectangle([cb_x, cb_y, cb_x + cb_w, cb_y + cb_h], radius=int(18 * s),
+                        fill=(255, 255, 255, 230), outline=LINE, width=1)
+    # pencil icon
+    px = cb_x + int(16 * s)
+    py = cb_y + cb_h / 2
+    d.polygon([(px - 4, py + 4), (px, py - 4), (px + 4, py + 4)], fill=TEXT_SOFT)
+    cf = font(int(13 * s))
+    draw_left(d, px + int(12 * s), py, "Customize Chrome", cf, TEXT)
+
     return img
 
 
 # ============================================================
-#  Screenshot 1: browser mockup with theme applied
+#  Screenshot 1: realistic Chrome New Tab Page
 # ============================================================
 def make_screenshot_browser():
     W, H = 1280, 800
-    lines = [
-        ("Calm browsing", "A quiet, natural workspace inside your browser."),
-        ("Warm minimalism", "Olive leaves, cream paper, soft afternoon light."),
-        ("Readable text", "Balanced contrast for comfortable long sessions."),
-        ("No clutter", "Pure color theme - no wallpaper, no gradients."),
-    ]
-    img = browser_mockup(W, H, "olive-cream-theme · Chrome Web Store", "Olive Cream",
-                         lines, "Bookmarks")
-    return img
+    return ntp_mockup(W, H)
 
 
 # ============================================================
