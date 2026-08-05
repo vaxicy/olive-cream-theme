@@ -45,9 +45,9 @@ def load_theme_colors():
         "ntpHeader": rgb_to_hex(c["ntp_header"]),
         "buttonBackground": rgb_to_hex(c["button_background"]),
         "toolbarButtonIcon": rgb_to_hex(c["toolbar_button_icon"]),
-        "toolbarButtonIconHover": rgb_to_hex(c["toolbar_button_icon_hover"]),
-        "toolbarButtonBackgroundHover": rgb_to_hex(c["toolbar_button_background_hover"]),
-        "toolbarButtonBackgroundPressed": rgb_to_hex(c["toolbar_button_background_pressed"]),
+        "toolbarButtonIconHover": rgb_to_hex(c.get("toolbar_button_icon_hover", c["toolbar_button_icon"])),
+        "toolbarButtonBackgroundHover": rgb_to_hex(c.get("toolbar_button_background_hover", c["toolbar"])),
+        "toolbarButtonBackgroundPressed": rgb_to_hex(c.get("toolbar_button_background_pressed", c.get("toolbar_button_background_hover", c["toolbar"]))),
         "omniboxText": rgb_to_hex(c["omnibox_text"]),
         "omniboxBackground": rgb_to_hex(c["omnibox_background"]),
     }
