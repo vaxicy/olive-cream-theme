@@ -16,9 +16,9 @@ import sys
 
 # ---------- Palette ----------
 CREAM       = (250, 247, 242)   # #FAF7F2 toolbar / ntp bg (more milky)
-FRAME       = (207, 217, 202)   # #CFD9CA frame / sidebar-ish (pastel)
-ACTIVE_TAB  = (157, 175, 152)   # #9DAF98 active tab (softer)
-ACCENT      = (168, 192, 154)   # #A8C09A pastel green accent (lower saturation)
+FRAME       = (237, 242, 234)   # #EDF2EA lighter pastel frame to remove dark caption-block
+ACTIVE_TAB  = (168, 192, 154)   # #A8C09A softer green for leaves / depth
+ACCENT      = (197, 217, 181)   # #C5D9B5 brighter pastel green accent for logo / tiles / CTA
 TEXT        = (92, 100, 88)     # #5C6458 text (eased contrast)
 TEXT_SOFT   = (135, 145, 128)   # tab_background_text (lighter)
 WHITE       = (255, 255, 255)
@@ -233,7 +233,7 @@ def ntp_mockup(W, H):
 
     # YouTube tile
     d.rounded_rectangle([sx, sc_y, sx + sc_size, sc_y + sc_size],
-                        radius=int(16 * s), fill=ACTIVE_TAB, outline=(139, 160, 133), width=1)
+                        radius=int(16 * s), fill=ACCENT, outline=ACTIVE_TAB, width=1)
     yt_cx = sx + sc_size / 2
     yt_cy = sc_y + sc_size / 2
     d.rounded_rectangle([yt_cx - 14, yt_cy - 10, yt_cx + 14, yt_cy + 10],
@@ -245,7 +245,7 @@ def ntp_mockup(W, H):
 
     # Add shortcut tile
     d.rounded_rectangle([sx, sc_y, sx + sc_size, sc_y + sc_size],
-                        radius=int(16 * s), fill=ACTIVE_TAB, outline=(139, 160, 133), width=1)
+                        radius=int(16 * s), fill=ACCENT, outline=ACTIVE_TAB, width=1)
     plus_cx = sx + sc_size / 2
     plus_cy = sc_y + sc_size / 2
     d.line([(plus_cx - 8, plus_cy), (plus_cx + 8, plus_cy)], fill=TEXT_SOFT, width=2)

@@ -19,9 +19,9 @@
 | Element | Color | Hex |
 |---------|-------|-----|
 | Toolbar | Warm Cream | `#FAF7F2` |
-| Frame | Soft Olive | `#CFD9CA` |
-| Active Tab | Muted Sage | `#9DAF98` |
-| Accent | Pastel Green | `#A8C09A` |
+| Frame | Light Pastel Olive | `#EDF2EA` |
+| Active Tab | Soft Sage | `#A8C09A` |
+| Accent | Pastel Green | `#C5D9B5` |
 | Text | Deep Olive | `#5C6458` |
 
 ### Features
@@ -50,9 +50,9 @@
 | 元素 | 颜色 | 色值 |
 |------|------|------|
 | 工具栏 | 暖奶油色 | `#FAF7F2` |
-| 窗框 | 柔和橄榄绿 | `#CFD9CA` |
-| 当前标签页 | 鼠尾草绿 | `#9DAF98` |
-| 强调色 | 粉彩绿 | `#A8C09A` |
+| 窗框 | 浅粉彩橄榄绿 | `#EDF2EA` |
+| 当前标签页 | 柔和鼠尾草绿 | `#A8C09A` |
+| 强调色 | 粉彩绿 | `#C5D9B5` |
 | 文字 | 深橄榄色 | `#5C6458` |
 
 ### 特点
