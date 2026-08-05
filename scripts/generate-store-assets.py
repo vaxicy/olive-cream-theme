@@ -15,17 +15,17 @@ import subprocess
 import sys
 
 # ---------- Palette ----------
-CREAM       = (247, 244, 237)   # #F7F4ED toolbar / ntp bg
-FRAME       = (199, 211, 192)   # #C7D3C0 frame / sidebar-ish
-ACTIVE_TAB  = (143, 162, 138)   # #8FA28A active tab
-ACCENT      = (200, 169, 107)   # #C8A96B golden accent
-TEXT        = (77, 85, 72)      # #4D5548 text
-TEXT_SOFT   = (120, 130, 112)   # tab_background_text
+CREAM       = (250, 247, 242)   # #FAF7F2 toolbar / ntp bg (more milky)
+FRAME       = (207, 217, 202)   # #CFD9CA frame / sidebar-ish (pastel)
+ACTIVE_TAB  = (157, 175, 152)   # #9DAF98 active tab (softer)
+ACCENT      = (205, 175, 125)   # #CDAF7D golden accent (lower saturation)
+TEXT        = (92, 100, 88)     # #5C6458 text (eased contrast)
+TEXT_SOFT   = (135, 145, 128)   # tab_background_text (lighter)
 WHITE       = (255, 255, 255)
-CREAM_LT    = (255, 253, 248)   # omnibox bg
-HOVER_BG    = (235, 230, 219)   # toolbar btn hover
-CARD        = (255, 253, 248)
-LINE        = (225, 218, 205)
+CREAM_LT    = (255, 254, 250)   # omnibox bg
+HOVER_BG    = (240, 235, 226)   # toolbar btn hover
+CARD        = (255, 254, 250)
+LINE        = (230, 224, 213)
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "store-assets")
 
@@ -171,8 +171,8 @@ def ntp_mockup(W, H):
 
     # toolbar extension icons (right)
     ex_x = W - int(18 * s)
-    for _ in range(5):
-        d.ellipse([ex_x - int(7 * s), ny - int(7 * s), ex_x + int(7 * s), ny + int(7 * s)], fill=FRAME)
+    for _ in range(3):
+        d.ellipse([ex_x - int(7 * s), ny - int(7 * s), ex_x + int(7 * s), ny + int(7 * s)], fill=ACTIVE_TAB)
         ex_x -= int(26 * s)
 
     # ---------- bookmarks bar ----------
@@ -254,10 +254,6 @@ def ntp_mockup(W, H):
     # handle
     d.arc([cws_cx - 8, cws_cy - 16, cws_cx + 8, cws_cy + 2], start=0, end=180,
           fill=TEXT_SOFT, width=2)
-    # chrome colors dots
-    d.ellipse([cws_cx - 7, cws_cy - 2, cws_cx - 3, cws_cy + 2], fill=(234, 67, 53))
-    d.ellipse([cws_cx - 1, cws_cy - 2, cws_cx + 3, cws_cy + 2], fill=(251, 188, 5))
-    d.ellipse([cws_cx + 5, cws_cy - 2, cws_cx + 9, cws_cy + 2], fill=(52, 168, 83))
     draw_center(d, sx + sc_size / 2, sc_y + sc_size + int(18 * s), "Chrome Web Store", nf, TEXT)
     sx += sc_size + gap
 
@@ -270,15 +266,15 @@ def ntp_mockup(W, H):
     d.line([(plus_cx, plus_cy - 8), (plus_cx, plus_cy + 8)], fill=TEXT_SOFT, width=2)
     draw_center(d, sx + sc_size / 2, sc_y + sc_size + int(18 * s), "Add shortcut", nf, TEXT)
 
-    # ---------- top-right Gmail / Images links ----------
+    # ---------- top-right Gmail / Images links (below bookmarks bar) ----------
     rf = font(int(13 * s))
     rx = W - int(120 * s)
-    draw_left(d, rx, int(50 * s), "Gmail", rf, TEXT_SOFT)
+    draw_left(d, rx, int(136 * s), "Gmail", rf, TEXT_SOFT)
     rx += text_w(d, "Gmail", rf) + int(24 * s)
-    draw_left(d, rx, int(50 * s), "Images", rf, TEXT_SOFT)
+    draw_left(d, rx, int(136 * s), "Images", rf, TEXT_SOFT)
     # grid menu icon
     mx = rx + text_w(d, "Images", rf) + int(24 * s)
-    my = int(50 * s)
+    my = int(136 * s)
     for row in range(3):
         for col in range(3):
             d.rectangle([mx + col * 5, my - 6 + row * 5, mx + 3 + col * 5, my - 3 + row * 5], fill=TEXT_SOFT)

@@ -207,7 +207,7 @@ html, body {{
 }}
 .top-links {{
   position: absolute;
-  top: 42px;
+  top: 136px;
   right: 18px;
   display: flex;
   align-items: center;
@@ -439,11 +439,9 @@ html, body {{
       <div class="ai-badge">AI Mode</div>
     </div>
     <div class="toolbar-icons">
-      <div class="toolbar-icon"></div>
-      <div class="toolbar-icon"></div>
-      <div class="toolbar-icon"></div>
-      <div class="toolbar-icon"></div>
-      <div class="toolbar-icon"></div>
+      <div class="toolbar-icon" style="background:{c['ntpLink']}"></div>
+      <div class="toolbar-icon" style="background:{c['ntpLink']}"></div>
+      <div class="toolbar-icon" style="background:{c['ntpLink']}"></div>
     </div>
   </div>
   <div class="bookmark-bar">
