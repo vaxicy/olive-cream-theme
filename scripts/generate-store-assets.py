@@ -5,12 +5,14 @@ Generate Chrome Web Store assets for "Olive Cream Theme".
 - Screenshots (English only): store-assets/screenshots/en/
 - Promo tiles (English only): store-assets/promo/ 440x280 + 1400x560
 
-All assets are code-drawn with PIL (no images/gradients/patterns), matching
-the brand: olive leaves, cream paper, warm premium natural aesthetic.
+Screenshot #1 is generated with a headless browser (Playwright) for realism.
+Screenshot #2 and promo tiles are code-drawn with PIL.
 """
 
 from PIL import Image, ImageDraw, ImageFont
 import os
+import subprocess
+import sys
 
 # ---------- Palette ----------
 CREAM       = (247, 244, 237)   # #F7F4ED toolbar / ntp bg
@@ -359,8 +361,8 @@ def make_screenshot_palette():
         d.text((bx + 28, yy), b, font=itf, fill=TEXT)
         yy += 46
 
-    # leaf decoration (top right, fully inside bounds)
-    draw_leaf(d, W - 170, 130, 130, ACTIVE_TAB, angle=25)
+    # leaf decoration (top right, fully inside bounds, moved up a bit)
+    draw_leaf(d, W - 170, 100, 130, ACTIVE_TAB, angle=25)
     return img
 
 
@@ -425,12 +427,21 @@ def make_promo_big():
     return img
 
 
+def run_headless_screenshot():
+    script = os.path.join(os.path.dirname(__file__), "generate-screenshot-headless.py")
+    print("running headless screenshot script:", script)
+    subprocess.check_call([sys.executable, script])
+
+
 def main():
     os.makedirs(os.path.join(OUT, "screenshots", "en"), exist_ok=True)
     os.makedirs(os.path.join(OUT, "promo"), exist_ok=True)
 
+    # Screenshot #1: headless browser (Playwright) for realistic Chrome NTP
+    run_headless_screenshot()
+
+    # Screenshot #2 + promo tiles: PIL
     imgs = {
-        os.path.join(OUT, "screenshots", "en", "screenshot-1-browser.png"): make_screenshot_browser(),
         os.path.join(OUT, "screenshots", "en", "screenshot-2-palette.png"): make_screenshot_palette(),
         os.path.join(OUT, "promo", "440x280.png"): make_promo_small(),
         os.path.join(OUT, "promo", "1400x560.png"): make_promo_big(),
