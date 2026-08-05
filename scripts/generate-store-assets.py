@@ -18,7 +18,8 @@ import sys
 CREAM       = (250, 247, 242)   # #FAF7F2 toolbar / ntp bg (more milky)
 FRAME       = (237, 242, 234)   # #EDF2EA lighter pastel frame to remove dark caption-block
 ACTIVE_TAB  = (168, 192, 154)   # #A8C09A softer green for leaves / depth
-ACCENT      = (197, 217, 181)   # #C5D9B5 brighter pastel green accent for logo / tiles / CTA
+ACCENT      = (184, 212, 168)   # #B8D4A8 brighter but deeper pastel green accent for logo / tiles / CTA
+CONTROL_BG  = (232, 241, 226)   # #E8F1E2 control_background: window button area, blends with frame
 TEXT        = (92, 100, 88)     # #5C6458 text (eased contrast)
 TEXT_SOFT   = (135, 145, 128)   # tab_background_text (lighter)
 WHITE       = (255, 255, 255)

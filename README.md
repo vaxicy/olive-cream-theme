@@ -21,7 +21,7 @@
 | Toolbar | Warm Cream | `#FAF7F2` |
 | Frame | Light Pastel Olive | `#EDF2EA` |
 | Active Tab | Soft Sage | `#A8C09A` |
-| Accent | Pastel Green | `#C5D9B5` |
+| Accent | Deeper Pastel Green | `#B8D4A8` |
 | Text | Deep Olive | `#5C6458` |
 
 ### Features
@@ -52,7 +52,7 @@
 | 工具栏 | 暖奶油色 | `#FAF7F2` |
 | 窗框 | 浅粉彩橄榄绿 | `#EDF2EA` |
 | 当前标签页 | 柔和鼠尾草绿 | `#A8C09A` |
-| 强调色 | 粉彩绿 | `#C5D9B5` |
+| 强调色 | 粉彩绿（更实） | `#B8D4A8` |
 | 文字 | 深橄榄色 | `#5C6458` |
 
 ### 特点
