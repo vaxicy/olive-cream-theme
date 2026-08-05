@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "version": "1.0.0",
+  "name": "Olive Cream Theme",
+  "description": "A warm minimalist Chrome theme inspired by olive leaves, cream paper, and cozy natural vintage aesthetics. Calm, elegant, and relaxing for everyday browsing.",
+  "theme": {
+    "images": {
+      "theme_frame": "",
+      "theme_toolbar": "",
+      "theme_tab_background": "",
+      "theme_ntp_background": ""
+    },
+    "colors": {
+      "frame": [199, 211, 192],
+      "frame_inactive": [213, 221, 207],
+      "toolbar": [247, 244, 237],
+      "tab_text": [77, 85, 72],
+      "tab_background_text": [120, 130, 112],
+      "bookmark_text": [77, 85, 72],
+      "ntp_background": [247, 244, 237],
+      "ntp_text": [77, 85, 72],
+      "ntp_link": [143, 162, 138],
+      "ntp_header": [77, 85, 72],
+      "button_background": [199, 211, 192],
+      "toolbar_button_icon": [77, 85, 72],
+      "toolbar_button_icon_hover": [143, 162, 138],
+      "toolbar_button_background_hover": [235, 230, 219],
+      "toolbar_button_background_pressed": [225, 218, 205],
+      "omnibox_text": [77, 85, 72],
+      "omnibox_background": [255, 253, 248]
+    },
+    "tints": {
+      "buttons": [0.62, 0.25, 0.55],
+      "frame_inactive": [0.62, 0.10, 0.85]
+    },
+    "properties": {
+      "ntp_background_alignment": "bottom",
+      "ntp_background_repeat": "no-repeat"
+    }
+  }
+}

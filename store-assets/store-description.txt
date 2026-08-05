@@ -1,0 +1,18 @@
+Olive Cream Theme
+
+A warm minimalist Chrome theme inspired by olive leaves, cream paper, cozy cafes, and natural vintage aesthetics.
+
+Designed for calm, elegant, and relaxing everyday browsing. Olive Cream Theme uses soft olive greens, warm cream tones, and a refined golden accent to create a peaceful workspace inside your browser.
+
+No wallpaper. No gradients. No patterns. Just clean browser UI with readable text, balanced contrast, and comfortable pastel colors.
+
+Perfect for quiet rooms with plants, cream paper, wooden furniture, and soft afternoon sunlight.
+
+Color palette:
+- Toolbar: #F7F4ED
+- Frame: #C7D3C0
+- Active Tab: #8FA28A
+- Accent: #C8A96B
+- Text: #4D5548
+
+A peaceful natural workspace inside your browser.
