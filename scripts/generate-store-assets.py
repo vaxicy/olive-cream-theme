@@ -16,7 +16,7 @@ import sys
 
 # ---------- Palette ----------
 CREAM       = (250, 247, 242)   # #FAF7F2 toolbar / ntp bg (more milky)
-FRAME       = (237, 242, 234)   # #EDF2EA lighter pastel frame to remove dark caption-block
+FRAME       = (232, 241, 226)   # #E8F1E2 lighter pastel frame to remove dark caption-block
 ACTIVE_TAB  = (168, 192, 154)   # #A8C09A softer green for leaves / depth
 ACCENT      = (184, 212, 168)   # #B8D4A8 brighter but deeper pastel green accent for logo / tiles / CTA
 CONTROL_BG  = (232, 241, 226)   # #E8F1E2 control_background: window button area, blends with frame

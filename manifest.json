@@ -5,9 +5,9 @@
   "description": "A warm minimalist Chrome theme inspired by olive leaves, cream paper, and cozy natural vintage aesthetics. Calm, elegant, and relaxing for everyday browsing.",
   "theme": {
     "colors": {
-      "frame": [237, 242, 234],
-      "frame_inactive": [237, 242, 234],
-      "toolbar": [237, 242, 234],
+      "frame": [232, 241, 226],
+      "frame_inactive": [232, 241, 226],
+      "toolbar": [232, 241, 226],
       "tab_text": [92, 100, 88],
       "tab_background_text": [135, 145, 128],
       "bookmark_text": [92, 100, 88],
@@ -15,7 +15,7 @@
       "ntp_text": [92, 100, 88],
       "ntp_link": [157, 175, 152],
       "ntp_header": [92, 100, 88],
-      "button_background": [184, 212, 168],
+      "button_background": [232, 241, 226],
       "toolbar_button_icon": [92, 100, 88],
       "omnibox_text": [92, 100, 88],
       "omnibox_background": [255, 254, 250]

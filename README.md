@@ -18,9 +18,10 @@
 
 | Element | Color | Hex |
 |---------|-------|-----|
-| Toolbar | Soft Sage (matches frame) | `#EDF2EA` |
-| Frame | Light Pastel Olive | `#EDF2EA` |
-| Active Tab | Soft Sage (matches frame) | `#EDF2EA` |
+| Toolbar | Soft Sage (matches frame) | `#E8F1E2` |
+| Frame | Light Pastel Olive | `#E8F1E2` |
+| Active Tab | Soft Sage (matches frame) | `#E8F1E2` |
+| Close Button | Blends with tab bar | `#E8F1E2` |
 | Accent | Deeper Pastel Green | `#B8D4A8` |
 | Text | Deep Olive | `#5C6458` |
 
@@ -49,9 +50,10 @@
 
 | 元素 | 颜色 | 色值 |
 |------|------|------|
-| 工具栏 | 柔和鼠尾草绿（与窗框同色） | `#EDF2EA` |
-| 窗框 | 浅粉彩橄榄绿 | `#EDF2EA` |
-| 当前标签页 | 柔和鼠尾草绿（与窗框同色） | `#EDF2EA` |
+| 工具栏 | 柔和鼠尾草绿（与窗框同色） | `#E8F1E2` |
+| 窗框 | 浅粉彩橄榄绿 | `#E8F1E2` |
+| 当前标签页 | 柔和鼠尾草绿（与窗框同色） | `#E8F1E2` |
+| 关闭按钮 | 与标签栏融合 | `#E8F1E2` |
 | 强调色 | 粉彩绿（更实） | `#B8D4A8` |
 | 文字 | 深橄榄色 | `#5C6458` |
 
