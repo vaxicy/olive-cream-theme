@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "version": "1.0.0",
   "name": "Olive Cream Theme",
-  "description": "A warm minimalist Chrome theme inspired by olive leaves, cream paper, and cozy natural vintage aesthetics. Calm, elegant, and relaxing for everyday browsing.",
+  "description": "A warm minimalist Chrome theme inspired by olive leaves, cream paper, and cozy vintage aesthetics.",
   "theme": {
     "colors": {
       "frame": [232, 241, 226],
